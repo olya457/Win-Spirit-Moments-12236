@@ -1,6 +1,7 @@
+import { CardImage } from '../components/CardImage';
 import React, { useState } from 'react';
 import { AdaptiveGrid } from '../components/AdaptiveGrid';
-import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { Back, Button, colors, Empty, Icon, s, Screen } from '../components/ui';
 import { menu, unitPrice } from '../data/menu';
@@ -52,9 +53,11 @@ export function BuffetScreen() {
               key={product.id}
               style={[s.card, { flexGrow: 1, padding: 11 }]}
             >
-              <Image
+              <CardImage
                 source={product.image}
-                style={{ width: '100%', aspectRatio: 1, borderRadius: 5 }}
+                aspectRatio={1}
+                radius={5}
+                resizeMode="contain"
               />
               <Text style={[s.text, { fontWeight: '600', flex: 1 }]}>
                 {product.name}

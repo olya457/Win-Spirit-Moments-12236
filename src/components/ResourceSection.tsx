@@ -1,5 +1,6 @@
+import { CardImage } from './CardImage';
 import React, { useState } from 'react';
-import { Alert, Image, Linking, Text, View } from 'react-native';
+import { Alert, Linking, Text, View } from 'react-native';
 import { resources, Resource } from '../data/resources';
 import { AdaptiveGrid } from './AdaptiveGrid';
 import { Button, s } from './ui';
@@ -21,10 +22,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
   };
   return (
     <View style={[s.card, { flexGrow: 1 }]}>
-      <Image
-        source={resource.image}
-        style={{ width: '100%', aspectRatio: 2, borderRadius: 6 }}
-      />
+      <CardImage source={resource.image} aspectRatio={2} radius={6} />
       <Text style={s.eyebrow}>READ · ENGLISH</Text>
       <Text style={s.subtitle}>{resource.title}</Text>
       <Text style={s.muted}>{resource.publisher}</Text>

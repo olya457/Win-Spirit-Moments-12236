@@ -1,3 +1,4 @@
+import { CardImage } from './CardImage';
 import React, { useRef } from 'react';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useIsFocused } from '@react-navigation/native';
@@ -7,7 +8,6 @@ import { windowLayout } from '../utils/layout';
 import {
   Animated,
   useWindowDimensions,
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -94,7 +94,6 @@ export const s = StyleSheet.create({
     fontSize: 16,
     minHeight: 48,
   },
-  hero: { width: '100%', aspectRatio: 1.48, borderRadius: 6 },
   link: { color: colors.pink, fontSize: 14 },
   button: {
     minHeight: 48,
@@ -250,10 +249,7 @@ export function EventCard({
         onPress={onPress}
         style={{ gap: 8 }}
       >
-        <Image
-          source={event.image}
-          style={{ width: '100%', aspectRatio: 2, borderRadius: 5 }}
-        />
+        <CardImage source={event.image} aspectRatio={2} radius={5} />
         {today && (
           <View style={s.badge}>
             <Text style={{ color: '#170b1b', fontSize: 12, fontWeight: '600' }}>

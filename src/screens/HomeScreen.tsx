@@ -1,7 +1,8 @@
+import { CardImage } from '../components/CardImage';
 import React from 'react';
 import { ResourceSection } from '../components/ResourceSection';
 import { AdaptiveGrid } from '../components/AdaptiveGrid';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { Button, colors, Empty, s, Screen } from '../components/ui';
 import { events } from '../data/events';
 import { dailyOffers, unitPrice } from '../data/menu';
@@ -33,7 +34,7 @@ export function HomeScreen() {
           <Pressable
             onPress={() => navigation.navigate('Event', { eventId: event.id })}
           >
-            <Image source={event.image} style={s.hero} />
+            <CardImage source={event.image} aspectRatio={1.48} />
           </Pressable>
           <View style={{ gap: 16 }}>
             <View style={{ gap: 6 }}>
@@ -141,9 +142,11 @@ export function HomeScreen() {
       <AdaptiveGrid minimum={150}>
         {dailyOffers(new Date(now)).map(({ product, discount }) => (
           <View key={product.id} style={[s.card, { flex: 1, padding: 10 }]}>
-            <Image
+            <CardImage
               source={product.image}
-              style={{ width: '100%', aspectRatio: 1, borderRadius: 5 }}
+              aspectRatio={1}
+              radius={5}
+              resizeMode="contain"
             />
             <Text style={s.eyebrow}>
               {product.category === 'Drinks' ? 'Drink' : 'Snack'} of the Day

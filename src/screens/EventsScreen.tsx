@@ -1,7 +1,8 @@
+import { CardImage } from '../components/CardImage';
 import React from 'react';
 import { AdaptiveGrid } from '../components/AdaptiveGrid';
 import { ResourceSection } from '../components/ResourceSection';
-import { Image, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import {
   Back,
@@ -47,7 +48,7 @@ export function EventScreen() {
       {event ? (
         <>
           <AdaptiveGrid minimum={310}>
-            <Image source={event.image} style={s.hero} />
+            <CardImage source={event.image} aspectRatio={1.48} />
             <View style={{ gap: 16 }}>
               {event.date === dateKey(new Date(now)) && (
                 <View style={s.badge}>

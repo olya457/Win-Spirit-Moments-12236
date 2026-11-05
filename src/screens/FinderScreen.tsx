@@ -1,6 +1,7 @@
+import { CardImage } from '../components/CardImage';
 import React, { useState } from 'react';
 import { AdaptiveGrid } from '../components/AdaptiveGrid';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import {
   Back,
   Button,
@@ -18,9 +19,10 @@ export function FinderScreen() {
   return (
     <Screen>
       <AdaptiveGrid minimum={310}>
-        <Image
+        <CardImage
           source={require('../assets/onboarding-audience.png')}
-          style={{ width: '100%', aspectRatio: 1, borderRadius: 6 }}
+          aspectRatio={1}
+          radius={6}
         />
         <View style={{ gap: 16 }}>
           <Text style={s.title}>Find Your Kind of Evening</Text>
