@@ -1,97 +1,65 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Win Spirit Moments
 
-# Getting Started
+React Native + TypeScript mobile app based on the supplied Win Spirit screens. All images are bundled under `src/assets`; the app does not download images.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
-
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Run
 
 ```sh
-# Using npm
+npm install
 npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+npm run ios
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Install iOS dependencies before the first native build:
 
 ```sh
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
+cd ios
 bundle exec pod install
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Use a Ruby version compatible with the repository Gemfile and Node 22.11 or newer. Open `ios/WinSpiritMoments.xcworkspace` to run from Xcode.
+
+## Structure
+
+- `src/navigation`: typed React Navigation tabs and nested stacks.
+- `src/screens`: splash, onboarding and all six sections.
+- `src/components`: shared controls, cards, icons and theme.
+- `src/data`: supplied event program, menus, offers and quiz scoring.
+- `src/state`: versioned AsyncStorage persistence with serialized writes.
+- `src/utils`: local date, countdown and currency helpers.
+
+## Behavior
+
+The local WebView loader runs for four seconds. Onboarding appears until completed or skipped. Booking dates and recommendations use the device's current local date and time. The supplied schedule runs from November 3 through November 27, 2026; dates are not shifted to create artificial upcoming events.
+
+Reservations, orders, cart contents and checklist items persist on the device. No reservations, orders, occupied seats or completed checklist entries are seeded. The same A1–E8 hall layout is used for each event. Confirmed local reservations mark their seats occupied for that event.
+
+The seven-day offer schedule applies to both the home cards and buffet checkout. Submitted local orders retain their original unit prices. The six-question matcher implements the supplied scoring, format and final-answer tie breakers, date tie breaker, and two-point threshold for a second recommendation. Events that have started are excluded.
+
+## Service integration
+
+There is no venue API in this project. Reservations are local records, not server-confirmed venue inventory. Orders are saved for showing to buffet staff and the UI explicitly states that they were not transmitted. Connecting live seat availability and order delivery requires a venue backend. There is no payment processing.
+
+## Verification
 
 ```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+npx tsc --noEmit
+npm test -- --runInBand
+npm run lint
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Tests cover the supplied program, menu sizes, discounts, recommendation ranking and date filtering, persistence across provider remounts, serialized concurrent edits, and failed saves.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Adaptive layout and motion
 
-## Step 3: Modify your app
+Cards use their measured container width, including safe-area and navigation space, to adapt continuously when a window resizes. Event lists use up to two columns, the buffet up to four, and reading cards up to three. Larger accessibility text reduces the column count. Event details and the finder intro use two panes when there is enough room. Short landscape windows can move navigation to the side; portrait and narrow windows retain bottom tabs. iOS uses the UIKit scene lifecycle with a scene-owned React Native window, supports both landscape orientations, and Android activities support resizing.
 
-Now that you have successfully run the app, let's make changes!
+The seat map preserves at least 44-point seat targets and scrolls horizontally when necessary. Window changes do not reset form, quiz, cart or seat state. This is responsive window and safe-area support; there is no custom native hinge-angle detector.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Page entrances, tab and stack transitions, onboarding slides, button presses, seat selections and checklist progress are animated. The system Reduce Motion setting disables or simplifies these effects. Animations use React Native Animated without an additional animation dependency.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Reading resources
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The home page and related event pages include English-language external resources from the Herbie Hancock Institute of Jazz, the National Gallery of Art and The Moth. Links open in the system browser and display an error if opening fails. Cards use the app's existing local artwork, not remote thumbnails.

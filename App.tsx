@@ -1,45 +1,25 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+import React, { useState } from 'react';
+import { MotionProvider } from './src/hooks/useMotion';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppStateProvider, useAppState } from './src/state/AppState';
+import { AppNavigator } from './src/navigation/AppNavigator';
+import { OnboardingScreen, SplashScreen } from './src/screens/StartupScreen';
+function Content() {
+  const [loaded, setLoaded] = useState(false);
+  const { ready, state } = useAppState();
+  if (!loaded || !ready) return <SplashScreen onDone={() => setLoaded(true)} />;
+  return state.onboarded ? <AppNavigator /> : <OnboardingScreen />;
+}
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <MotionProvider>
+      <SafeAreaProvider>
+        <StatusBar barStyle="light-content" backgroundColor="#0b0910" />
+        <AppStateProvider>
+          <Content />
+        </AppStateProvider>
+      </SafeAreaProvider>
+    </MotionProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
