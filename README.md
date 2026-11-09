@@ -1,6 +1,6 @@
 # Win Spirit Moments
 
-React Native + TypeScript mobile app based on the supplied Win Spirit screens. All images are bundled under `src/assets`; the app does not download images.
+React Native + TypeScript mobile app based on the supplied Win Spirit screens. All images are bundled under `src/iomhanna`; the app does not download images.
 
 ## Run
 
@@ -24,7 +24,7 @@ Use a Ruby version compatible with the repository Gemfile and Node 22.11 or newe
 ## Structure
 
 - `src/navigation`: typed React Navigation tabs and nested stacks.
-- `src/screens`: splash, onboarding and all six sections.
+- `src/scailein`: splash, onboarding and all six sections.
 - `src/components`: shared controls, cards, icons and theme.
 - `src/data`: supplied event program, menus, offers and quiz scoring.
 - `src/state`: versioned AsyncStorage persistence with serialized writes.

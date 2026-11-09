@@ -20,7 +20,7 @@ export function FinderScreen() {
     <Screen>
       <AdaptiveGrid minimum={310}>
         <CardImage
-          source={require('../assets/onboarding-audience.png')}
+          source={require('../iomhanna/tosu-lucht-eisteachta.png')}
           aspectRatio={1}
           radius={6}
         />

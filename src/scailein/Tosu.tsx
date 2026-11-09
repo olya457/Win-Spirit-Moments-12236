@@ -37,7 +37,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   );
   return (
     <ImageBackground
-      source={require('../assets/splash-venue.png')}
+      source={require('../iomhanna/failte-ionad.png')}
       style={s.screen}
     >
       <View
@@ -56,7 +56,7 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
         }}
       >
         <Image
-          source={require('../assets/win-spirit-logo.png')}
+          source={require('../iomhanna/logo-win-spirit.png')}
           resizeMode="contain"
           style={{
             width: Math.min(width * (height < 480 ? 0.3 : 0.7), 290),
@@ -117,22 +117,22 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
 }
 const slides = [
   {
-    image: require('../assets/onboarding-live-music.png'),
+    image: require('../iomhanna/tosu-ceol-beo.png'),
     title: 'Find Your Next Moment',
     body: 'Explore events at Win Spirit, check today’s schedule, and find something to look forward to.',
   },
   {
-    image: require('../assets/onboarding-audience.png'),
+    image: require('../iomhanna/tosu-lucht-eisteachta.png'),
     title: 'Choose Your Seat',
     body: 'Pick an event date, explore available seats, and reserve your place in the hall.',
   },
   {
-    image: require('../assets/onboarding-buffet.png'),
+    image: require('../iomhanna/tosu-bufa.png'),
     title: 'Snacks, Drinks, Sorted',
     body: 'Browse the buffet, build your order, and enter your seat number before saving it.',
   },
   {
-    image: require('../assets/onboarding-venue.png'),
+    image: require('../iomhanna/tosu-ionad.png'),
     title: 'Make It Your Kind of Night',
     body: 'Find an event that matches your mood and get ready with your personal checklist.',
   },

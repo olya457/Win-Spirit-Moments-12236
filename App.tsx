@@ -4,7 +4,7 @@ import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppStateProvider, useAppState } from './src/state/AppState';
 import { AppNavigator } from './src/navigation/AppNavigator';
-import { OnboardingScreen, SplashScreen } from './src/screens/StartupScreen';
+import { OnboardingScreen, SplashScreen } from './src/scailein/Tosu';
 function Content() {
   const [loaded, setLoaded] = useState(false);
   const { ready, state } = useAppState();

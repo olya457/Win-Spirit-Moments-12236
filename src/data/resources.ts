@@ -18,7 +18,7 @@ export const resources: Resource[] = [
     description:
       'Discover intimate live performances and find inspiration for your next music evening.',
     url: 'https://www.npr.org/series/tiny-desk-concerts/',
-    image: require('../assets/acoustic-afterglow.png'),
+    image: require('../iomhanna/acoustic-solas-iar.png'),
     eventIds: ['AcousticAfterglow', 'VelvetVoices', 'MidnightJazz'],
   },
   {
@@ -29,7 +29,7 @@ export const resources: Resource[] = [
     description:
       'Explore a library of jazz resources before your next live music evening.',
     url: 'https://www.jazzinamerica.org/jazzresources',
-    image: require('../assets/midnight-jazz.png'),
+    image: require('../iomhanna/snagcheol-mean-oiche.png'),
     eventIds: [
       'MidnightJazz',
       'AcousticAfterglow',
@@ -46,7 +46,7 @@ export const resources: Resource[] = [
     description:
       'Discover painting techniques to inspire your next creative session.',
     url: 'https://www.nga.gov/educational-resources/explore-basics-painting',
-    image: require('../assets/paint-the-night.png'),
+    image: require('../iomhanna/peinteail-na-hoiche.png'),
     eventIds: ['PaintTheNight', 'CreativeSocial'],
   },
   {
@@ -57,7 +57,7 @@ export const resources: Resource[] = [
     description:
       'Watch an artist at work, then explore painting techniques and creative exercises before your workshop.',
     url: 'https://www.nga.gov/educational-resources/process-and-product/process-and-product-painting',
-    image: require('../assets/paint-the-night.png'),
+    image: require('../iomhanna/peinteail-na-hoiche.png'),
     eventIds: ['PaintTheNight', 'CreativeSocial'],
   },
   {
@@ -68,7 +68,7 @@ export const resources: Resource[] = [
     description:
       'Get ideas for shaping a personal story and sharing it with an audience.',
     url: 'https://www.themoth.org/tell-your-story/storytelling-tips-tricks',
-    image: require('../assets/stories-after-dark.png'),
+    image: require('../iomhanna/scealta-tar-eis-dorcha.png'),
     eventIds: ['StoriesAfterDark', 'ComedySpotlight', 'CinemaUncovered'],
   },
 ];

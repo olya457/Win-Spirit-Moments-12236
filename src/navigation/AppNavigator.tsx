@@ -10,12 +10,12 @@ import {
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, Icon } from '../components/ui';
-import { HomeScreen } from '../screens/HomeScreen';
-import { EventScreen, EventsScreen } from '../screens/EventsScreen';
-import { BookingScreen } from '../screens/BookingScreen';
-import { BuffetScreen, CartScreen, OrderScreen } from '../screens/BuffetScreen';
-import { FinderScreen, QuizScreen } from '../screens/FinderScreen';
-import { ChecklistScreen } from '../screens/ChecklistScreen';
+import { HomeScreen } from '../scailein/Baile';
+import { EventScreen, EventsScreen } from '../scailein/Imeachtai';
+import { BookingScreen } from '../scailein/Airithint';
+import { BuffetScreen, CartScreen, OrderScreen } from '../scailein/Bufa';
+import { FinderScreen, QuizScreen } from '../scailein/Aimsitheoir';
+import { ChecklistScreen } from '../scailein/Seicliosta';
 import { StackParams, TabParams } from './types';
 const Tab = createBottomTabNavigator<TabParams>();
 const Stack = createNativeStackNavigator<StackParams>();

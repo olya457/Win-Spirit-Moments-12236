@@ -8,7 +8,7 @@ test('sizes the image from its card frame and updates it when the card resizes',
   await act(async () => {
     tree = Renderer.create(
       <CardImage
-        source={require('../src/assets/chicken-bites.png')}
+        source={require('../src/iomhanna/greim-sicin.png')}
         resizeMode="contain"
       />,
     );
