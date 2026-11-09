@@ -1,9 +1,9 @@
-import { events } from '../src/data/events';
+import { events, eventTemplates } from '../src/data/events';
 import { dailyOffers, menu, unitPrice } from '../src/data/menu';
 import { recommend } from '../src/data/quiz';
 import { startsAt } from '../src/utils/date';
 test('contains the provided event program and complete buffet menu', () => {
-  expect(events).toHaveLength(12);
+  expect(eventTemplates).toHaveLength(12);
   expect(menu.filter(p => p.category === 'Snacks')).toHaveLength(12);
   expect(menu.filter(p => p.category === 'Drinks')).toHaveLength(8);
   for (const event of events) {
@@ -48,7 +48,7 @@ test('excludes events at their start time and returns at most two close matches'
     if (result.length === 2)
       expect(result[0].score - result[1].score).toBeLessThanOrEqual(2);
   }
-  expect(recommend([0, 0, 0, 0, 0, 0], new Date(2027, 0, 1).getTime())).toEqual(
+  expect(recommend([0, 0, 0, 0, 0, 0], new Date(2027, 5, 1).getTime())).toEqual(
     [],
   );
   expect(recommend([0, 0])).toEqual([]);

@@ -1,4 +1,4 @@
-import { events } from './events';
+import { events, eventTemplates } from './events';
 import { startsAt } from '../utils/date';
 export const questions = [
   {
@@ -110,8 +110,19 @@ export const explanations = [
 ];
 export function recommend(answers: number[], now = Date.now()) {
   if (answers.length !== 6 || answers.some(a => a < 0 || a > 3)) return [];
-  const ranked = events
-    .map((event, index) => ({
+  const ranked = eventTemplates
+    .map((template, index) => ({
+      event: events.find(
+        event =>
+          (event.seriesId ?? event.id) === template.id && startsAt(event) > now,
+      ),
+      index,
+    }))
+    .filter(
+      (item): item is { event: (typeof events)[number]; index: number } =>
+        !!item.event,
+    )
+    .map(({ event, index }) => ({
       event,
       index,
       score: answers.reduce(

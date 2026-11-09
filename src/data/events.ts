@@ -1,6 +1,7 @@
 import { ImageSourcePropType } from 'react-native';
 export type Event = {
   id: string;
+  seriesId?: string;
   name: string;
   date: string;
   time: string;
@@ -9,7 +10,7 @@ export type Event = {
   description: string[];
   image: ImageSourcePropType;
 };
-export const events: Event[] = [
+export const eventTemplates: Event[] = [
   {
     id: 'AcousticAfterglow',
     name: 'Acoustic Afterglow',
@@ -251,3 +252,27 @@ export const events: Event[] = [
     image: require('../iomhanna/fonn-neon.png'),
   },
 ];
+
+export const scheduleEnd = '2027-05-09';
+export const repeatDays = 28;
+export const events: Event[] = eventTemplates
+  .flatMap(template => {
+    const occurrences: Event[] = [];
+    const date = new Date(`${template.date}T12:00:00`);
+    while (true) {
+      const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+        2,
+        '0',
+      )}-${String(date.getDate()).padStart(2, '0')}`;
+      if (key > scheduleEnd) break;
+      occurrences.push({
+        ...template,
+        seriesId: template.id,
+        date: key,
+        id: key === template.date ? template.id : `${template.id}:${key}`,
+      });
+      date.setDate(date.getDate() + repeatDays);
+    }
+    return occurrences;
+  })
+  .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));

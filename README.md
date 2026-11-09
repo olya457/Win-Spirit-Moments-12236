@@ -32,7 +32,7 @@ Use a Ruby version compatible with the repository Gemfile and Node 22.11 or newe
 
 ## Behavior
 
-The local WebView loader runs for four seconds. Onboarding appears until completed or skipped. Booking dates and recommendations use the device's current local date and time. The supplied schedule runs from November 3 through November 27, 2026; dates are not shifted to create artificial upcoming events.
+The local WebView loader runs for four seconds. Onboarding appears until completed or skipped. Booking dates and recommendations use the device's current local date and time. The original 12-event program repeats every 28 days through May 9, 2027, covering six months from November 9, 2026. Each occurrence has a stable identifier and independent seat bookings. Original November identifiers remain valid for existing bookings. The schedule is finite, not automatically rolled forward. These are locally configured dates, not a venue-verified live feed.
 
 Reservations, orders, cart contents and checklist items persist on the device. No reservations, orders, occupied seats or completed checklist entries are seeded. The same A1–E8 hall layout is used for each event. Confirmed local reservations mark their seats occupied for that event.
 

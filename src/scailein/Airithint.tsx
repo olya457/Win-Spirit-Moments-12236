@@ -5,7 +5,7 @@ import { Button, colors, Empty, s, Screen } from '../components/ui';
 import { SeatMap } from '../components/SeatMap';
 import { AdaptiveGrid } from '../components/AdaptiveGrid';
 import { BookingCard } from '../components/BookingCard';
-import { events } from '../data/events';
+import { events, scheduleEnd } from '../data/events';
 import { newId, useAppState } from '../state/AppState';
 import { TabParams } from '../navigation/types';
 import { dateKey, dateLabel, startsAt, useNow } from '../utils/date';
@@ -29,11 +29,20 @@ export function BookingScreen() {
   const occupied = bookings.flatMap(b => b.seats);
   const closed = !!event && startsAt(event) <= now;
   const start = new Date(`${events[0].date}T12:00:00`);
-  const dates = Array.from({ length: 28 }, (_, i) => {
-    const d = new Date(start);
-    d.setDate(d.getDate() + i);
-    return d;
-  });
+  const dates = Array.from(
+    {
+      length:
+        Math.round(
+          (new Date(`${scheduleEnd}T12:00:00`).getTime() - start.getTime()) /
+            86400000,
+        ) + 1,
+    },
+    (_, i) => {
+      const d = new Date(start);
+      d.setDate(d.getDate() + i);
+      return d;
+    },
+  );
   const scrollToDate = () => {
     const index = dates.findIndex(date => dateKey(date) === selectedDate);
     dateStrip.current?.scrollTo({
@@ -86,6 +95,39 @@ export function BookingScreen() {
     <Screen>
       <Text style={s.title}>Booking</Text>
       <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: 8 }}
+      >
+        {[...new Set(events.map(item => item.date.slice(0, 7)))].map(month => (
+          <Pressable
+            key={month}
+            disabled={saving}
+            accessibilityRole="button"
+            accessibilityState={{ selected: selectedDate.startsWith(month) }}
+            onPress={() => {
+              setDate(events.find(item => item.date.startsWith(month))!.date);
+              setSeats([]);
+            }}
+            style={[
+              s.card,
+              {
+                backgroundColor: selectedDate.startsWith(month)
+                  ? colors.purple
+                  : colors.panel,
+              },
+            ]}
+          >
+            <Text style={s.text}>
+              {new Date(`${month}-01T12:00:00`).toLocaleDateString('en-US', {
+                month: 'short',
+                year: 'numeric',
+              })}
+            </Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      <ScrollView
         ref={dateStrip}
         onContentSizeChange={scrollToDate}
         horizontal
@@ -127,7 +169,8 @@ export function BookingScreen() {
                   active && { color: 'white' },
                 ]}
               >
-                {hasEvent ? 'Nov' : 'No event'}
+                {date.toLocaleDateString('en-US', { month: 'short' })}
+                {hasEvent ? '' : ' · —'}
               </Text>
             </Pressable>
           );
