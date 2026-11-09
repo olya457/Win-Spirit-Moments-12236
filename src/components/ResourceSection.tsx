@@ -13,7 +13,7 @@ function ResourceCard({ resource }: { resource: Resource }) {
       await Linking.openURL(resource.url);
     } catch {
       Alert.alert(
-        'Could not open this article',
+        'Could not open this resource',
         'Please check your browser and internet connection, then try again.',
       );
     } finally {
@@ -23,12 +23,20 @@ function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <View style={[s.card, { flexGrow: 1 }]}>
       <CardImage source={resource.image} aspectRatio={2} radius={6} />
-      <Text style={s.eyebrow}>READ · ENGLISH</Text>
+      <Text style={s.eyebrow}>
+        {resource.format === 'video' ? 'WATCH' : 'READ'} · ENGLISH
+      </Text>
       <Text style={s.subtitle}>{resource.title}</Text>
       <Text style={s.muted}>{resource.publisher}</Text>
       <Text style={[s.body, { flex: 1 }]}>{resource.description}</Text>
       <Button
-        title={opening ? 'Opening…' : 'Read Article ↗'}
+        title={
+          opening
+            ? 'Opening…'
+            : resource.format === 'video'
+            ? 'Watch Video ↗'
+            : 'Read Article ↗'
+        }
         onPress={open}
         disabled={opening}
         secondary
@@ -45,8 +53,8 @@ export function ResourceSection({ eventId }: { eventId?: string }) {
     <View style={{ gap: 16, marginTop: 8 }}>
       <Text style={s.subtitle}>Before Your Evening</Text>
       <Text style={s.muted}>
-        English-language reads from the world of music, art and storytelling.
-        Links open in your browser.
+        English-language articles and videos from the world of music, art and
+        storytelling. Links open in your browser.
       </Text>
       <AdaptiveGrid maximum={3}>
         {entries.map(resource => (

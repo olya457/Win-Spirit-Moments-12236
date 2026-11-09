@@ -21,6 +21,6 @@ export function gridMetrics(
 export function windowLayout(width: number, height: number, fontScale = 1) {
   return {
     padding: width < 360 ? 12 : 20,
-    rail: width > height * 1.2 && height < 600 && height / fontScale >= 320,
+    rail: width > height && height / fontScale >= 320,
   };
 }

@@ -20,10 +20,14 @@ test('unfolding adds columns and folding returns to a readable single column', (
   expect(gridMetrics(760, 260, 2, 16, 2).columns).toBe(1);
   expect(gridMetrics(1000, 146, 4).columns).toBe(4);
 });
-test('short landscape windows use a rail only when all six touch targets fit', () => {
+test('landscape windows use a rail only when all six touch targets fit', () => {
   expect(windowLayout(320, 568).padding).toBe(12);
   expect(windowLayout(760, 380).rail).toBe(true);
   expect(windowLayout(760, 380, 2).rail).toBe(false);
+  expect(windowLayout(960, 800).rail).toBe(true);
+  expect(windowLayout(800, 960).rail).toBe(false);
+  expect(windowLayout(844, 390).rail).toBe(true);
+  expect(windowLayout(640, 280).rail).toBe(false);
   expect(windowLayout(900, 900).rail).toBe(false);
 });
 test('reading links use HTTPS and refer only to existing event categories', () => {
