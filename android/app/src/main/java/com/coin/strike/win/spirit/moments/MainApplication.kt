@@ -1,4 +1,4 @@
-package com.winspiritmoments
+package com.coin.strike.win.spirit.moments
 
 import android.app.Application
 import com.facebook.react.PackageList

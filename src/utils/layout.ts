@@ -15,7 +15,12 @@ export function gridMetrics(
   );
   return {
     columns,
-    itemWidth: Math.max(0, (available - gap * (columns - 1)) / columns),
+    // Android's onLayout can round the measured width up slightly. Round down
+    // so Yoga never wraps the last card because the row is a fraction too wide.
+    itemWidth: Math.max(
+      0,
+      Math.floor((available - gap * (columns - 1)) / columns),
+    ),
   };
 }
 export function windowLayout(width: number, height: number, fontScale = 1) {

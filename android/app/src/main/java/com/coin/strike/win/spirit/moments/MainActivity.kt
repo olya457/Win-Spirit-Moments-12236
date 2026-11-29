@@ -1,4 +1,4 @@
-package com.winspiritmoments
+package com.coin.strike.win.spirit.moments
 
 import android.os.Bundle
 import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory
