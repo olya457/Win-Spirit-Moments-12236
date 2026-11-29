@@ -25,7 +25,7 @@ export function HomeScreen() {
     <Screen>
       {!today && (
         <Empty
-          title="A quiet night at Win Spirit"
+          title="A quiet night at Eventful Moments"
           body="There is no event today. Discover the next evening below."
         />
       )}
@@ -39,7 +39,7 @@ export function HomeScreen() {
           <View style={{ gap: 16 }}>
             <View style={{ gap: 6 }}>
               <Text style={s.eyebrow}>
-                {today ? 'TODAY AT WIN SPIRIT' : 'UP NEXT AT WIN SPIRIT'}
+                {today ? 'TODAY AT EVENTFUL MOMENTS' : 'UP NEXT AT EVENTFUL MOMENTS'}
               </Text>
               <Text style={s.title}>{event.name}</Text>
               <Text style={s.muted}>
@@ -62,7 +62,7 @@ export function HomeScreen() {
                       key={i}
                       style={{
                         flex: 1,
-                        backgroundColor: '#22192e',
+                        backgroundColor: colors.raised,
                         borderRadius: 6,
                         paddingVertical: 10,
                         alignItems: 'center',
@@ -124,7 +124,7 @@ export function HomeScreen() {
               >
                 <Text
                   style={{
-                    color: colors.purple,
+                    color: colors.accent,
                     fontSize: 16,
                     fontWeight: '600',
                     minWidth: 48,
@@ -187,7 +187,7 @@ export function HomeScreen() {
             ?.navigate('Buffet', { screen: 'Main' })
         }
       >
-        <Text style={{ color: colors.blue }}>Open buffet and cart</Text>
+        <Text style={{ color: colors.mint }}>Open buffet and cart</Text>
       </Pressable>
       <ResourceSection />
     </Screen>

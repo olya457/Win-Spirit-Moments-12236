@@ -26,7 +26,7 @@ export const eventTemplates: Event[] = [
       { time: '21:15', title: 'Closing Session' },
     ],
     description: [
-      'Settle into an evening of acoustic music in the intimate atmosphere of Win Spirit. Local performers bring together warm vocals, gentle guitar melodies, and familiar songs with a fresh interpretation. The seated format gives you space to relax and enjoy every performance.',
+      'Settle into an evening of acoustic music in the intimate atmosphere of Eventful Moments. Local performers bring together warm vocals, gentle guitar melodies, and familiar songs with a fresh interpretation. The seated format gives you space to relax and enjoy every performance.',
       'The evening includes two live sets separated by a break for snacks and drinks. Come with someone special, gather a few friends, or enjoy a quiet night on your own. Expect an easygoing experience built around good music and a welcoming atmosphere.',
     ],
     image: require('../iomhanna/acoustic-solas-iar.png'),
@@ -67,7 +67,7 @@ export const eventTemplates: Event[] = [
     ],
     description: [
       'Experience the rich sound of live jazz in a softly lit evening setting. A small ensemble moves between familiar standards, mellow arrangements, and expressive improvisation. Purple and blue lighting creates an intimate backdrop while the musicians take center stage.',
-      'Two live sets give the evening a relaxed rhythm with an intermission for refreshments. The seated setting suits a date, a small gathering, or a solo visit focused on music. Let the changing melodies carry you through an atmospheric night at Win Spirit.',
+      'Two live sets give the evening a relaxed rhythm with an intermission for refreshments. The seated setting suits a date, a small gathering, or a solo visit focused on music. Let the changing melodies carry you through an atmospheric night at Eventful Moments.',
     ],
     image: require('../iomhanna/snagcheol-mean-oiche.png'),
   },
@@ -166,7 +166,7 @@ export const eventTemplates: Event[] = [
       { time: '20:40', title: 'Artwork Display & Closing' },
     ],
     description: [
-      'Create your own evening-inspired painting during a guided session at Win Spirit. An instructor demonstrates simple brush techniques, color mixing, and ways to build depth on a small canvas. Paints, brushes, and a canvas are included, so you can arrive ready to experiment.',
+      'Create your own evening-inspired painting during a guided session at Eventful Moments. An instructor demonstrates simple brush techniques, color mixing, and ways to build depth on a small canvas. Paints, brushes, and a canvas are included, so you can arrive ready to experiment.',
       'Follow the example composition or adapt its colors and shapes to your own taste. The session includes individual painting time and a break for refreshments. Take your finished canvas home as a personal reminder of the evening.',
     ],
     image: require('../iomhanna/peinteail-na-hoiche.png'),
@@ -247,7 +247,7 @@ export const eventTemplates: Event[] = [
     ],
     description: [
       'Step into an atmospheric evening of live electronic music and melodic synth arrangements. A featured artist combines keyboards, compact electronic instruments, and layered beats in a carefully paced performance. Restrained purple, pink, and blue lighting complements the sound without overwhelming the room.',
-      'The first set introduces softer textures before the second session builds toward brighter rhythms. The event uses a seated concert format, making it easy to settle in and focus on the music. Enjoy a distinctive night that balances electronic energy with the intimate atmosphere of Win Spirit.',
+      'The first set introduces softer textures before the second session builds toward brighter rhythms. The event uses a seated concert format, making it easy to settle in and focus on the music. Enjoy a distinctive night that balances electronic energy with the intimate atmosphere of Eventful Moments.',
     ],
     image: require('../iomhanna/fonn-neon.png'),
   },

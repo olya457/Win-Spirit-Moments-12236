@@ -67,12 +67,12 @@ function Seat({
           styles.seat,
           {
             borderColor: selected
-              ? colors.purple
+              ? colors.accent
               : taken
               ? colors.border
               : colors.muted,
             backgroundColor: selected
-              ? colors.purple
+              ? colors.primary
               : taken
               ? colors.bg
               : colors.panel,
@@ -150,7 +150,7 @@ export function SeatMap({
                 styles.swatch,
                 {
                   borderColor: i === 0 ? colors.muted : colors.border,
-                  backgroundColor: i === 2 ? colors.purple : 'transparent',
+                  backgroundColor: i === 2 ? colors.accent : 'transparent',
                 },
               ]}
             />
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 5,
-    backgroundColor: '#231a30',
+    backgroundColor: colors.raised,
   },
   stageLabel: { textAlign: 'center', letterSpacing: 5 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 4 },

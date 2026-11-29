@@ -79,8 +79,8 @@ export function ChecklistScreen() {
                   height: 24,
                   borderRadius: 4,
                   borderWidth: 1,
-                  borderColor: item.done ? colors.purple : colors.muted,
-                  backgroundColor: item.done ? colors.purple : 'transparent',
+                  borderColor: item.done ? colors.accent : colors.muted,
+                  backgroundColor: item.done ? colors.primary : 'transparent',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}

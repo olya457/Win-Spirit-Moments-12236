@@ -32,16 +32,8 @@ import {
 } from 'lucide-react-native';
 import { Event } from '../data/events';
 import { dateKey, dateLabel } from '../utils/date';
-export const colors = {
-  bg: '#0b0910',
-  panel: '#161120',
-  border: '#352a45',
-  text: '#f4f0fa',
-  muted: '#a79db8',
-  purple: '#934df5',
-  pink: '#f448bc',
-  blue: '#6388ff',
-};
+import { colors } from '../theme/colors';
+export { colors } from '../theme/colors';
 export const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   content: {
@@ -66,7 +58,7 @@ export const s = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
     letterSpacing: 1,
-    color: colors.pink,
+    color: colors.gold,
   },
   card: {
     backgroundColor: colors.panel,
@@ -94,7 +86,7 @@ export const s = StyleSheet.create({
     fontSize: 16,
     minHeight: 48,
   },
-  link: { color: colors.pink, fontSize: 14 },
+  link: { color: colors.gold, fontSize: 14 },
   button: {
     minHeight: 48,
     borderRadius: 6,
@@ -109,7 +101,7 @@ export const s = StyleSheet.create({
     fontWeight: '600',
   },
   badge: {
-    backgroundColor: colors.pink,
+    backgroundColor: colors.gold,
     borderRadius: 3,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -197,10 +189,10 @@ export function Button({
           pointerEvents="none"
           colors={
             disabled
-              ? ['#231b30', '#231b30']
+              ? [colors.raised, colors.raised]
               : secondary
-              ? ['#241b30', '#21192d']
-              : ['#9b50f8', '#8c49ef']
+              ? [colors.raised, colors.panel]
+              : [colors.primary, colors.primaryDark]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -240,7 +232,7 @@ export function EventCard({
       style={[
         s.card,
         { padding: 12 },
-        today && { borderColor: colors.purple, backgroundColor: '#211731' },
+        today && { borderColor: colors.accent, backgroundColor: colors.raised },
       ]}
     >
       <Pressable
@@ -252,7 +244,7 @@ export function EventCard({
         <CardImage source={event.image} aspectRatio={2} radius={5} />
         {today && (
           <View style={s.badge}>
-            <Text style={{ color: '#170b1b', fontSize: 12, fontWeight: '600' }}>
+            <Text style={{ color: colors.bg, fontSize: 12, fontWeight: '600' }}>
               Today
             </Text>
           </View>
@@ -261,7 +253,7 @@ export function EventCard({
         <Text style={s.muted}>
           {dateLabel(event.date)} · {event.time}
         </Text>
-        <Text style={{ color: colors.blue, fontSize: 14 }}>{event.price}</Text>
+        <Text style={{ color: colors.mint, fontSize: 14 }}>{event.price}</Text>
       </Pressable>
       {children}
     </View>

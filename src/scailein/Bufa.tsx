@@ -71,7 +71,7 @@ export function BuffetScreen() {
                 <Text
                   style={
                     unitPrice(product.id) < product.price
-                      ? { color: colors.pink }
+                      ? { color: colors.gold }
                       : undefined
                   }
                 >

@@ -48,7 +48,7 @@ export function EventsScreen() {
             style={[
               s.card,
               {
-                backgroundColor: month === value ? colors.purple : colors.panel,
+                backgroundColor: month === value ? colors.primary : colors.panel,
               },
             ]}
           >
@@ -110,7 +110,7 @@ export function EventScreen() {
                 <Text style={s.muted}>
                   {dateLabel(event.date)} · {event.time}
                 </Text>
-                <Text style={{ color: colors.blue }}>{event.price}</Text>
+                <Text style={{ color: colors.mint }}>{event.price}</Text>
               </View>
               {event.description.map((paragraph, i) => (
                 <Text key={i} style={s.body}>

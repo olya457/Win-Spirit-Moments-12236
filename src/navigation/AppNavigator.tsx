@@ -62,7 +62,7 @@ export function AppNavigator() {
           ...DarkTheme,
           colors: {
             ...DarkTheme.colors,
-            primary: colors.purple,
+            primary: colors.accent,
             background: colors.bg,
             card: colors.panel,
             text: colors.text,
@@ -91,7 +91,7 @@ export function AppNavigator() {
                     alignItems: 'center',
                     borderRadius: 22,
                     borderWidth: 1,
-                    borderColor: '#4c3b63',
+                    borderColor: colors.border,
                     backgroundColor: colors.panel,
                   }}
                 >
@@ -124,12 +124,12 @@ export function AppNavigator() {
                           borderRadius: 14,
                           alignItems: 'center',
                           justifyContent: 'center',
-                          backgroundColor: focused ? '#302042' : 'transparent',
+                          backgroundColor: focused ? colors.raised : 'transparent',
                         }}
                       >
                         <Icon
                           name={route.name}
-                          color={focused ? colors.purple : colors.muted}
+                          color={focused ? colors.accent : colors.muted}
                           size={24}
                         />
                       </Pressable>
@@ -180,15 +180,15 @@ export function AppNavigator() {
               />
             ),
             tabBarIconStyle: { width: 42, height: 42, margin: 0 },
-            tabBarActiveTintColor: colors.purple,
+            tabBarActiveTintColor: colors.accent,
             tabBarInactiveTintColor: colors.muted,
             tabBarStyle: {
               position: rail ? 'relative' : 'absolute',
               backgroundColor: colors.panel,
               borderWidth: 1,
               borderTopWidth: 1,
-              borderColor: '#4c3b63',
-              borderTopColor: '#4c3b63',
+              borderColor: colors.border,
+              borderTopColor: colors.border,
               borderRadius: 22,
               height: rail ? undefined : 64,
               width: rail ? 72 : undefined,
@@ -221,7 +221,7 @@ export function AppNavigator() {
                   borderRadius: 14,
                   alignItems: 'center',
                   justifyContent: 'center',
-                  backgroundColor: focused ? '#302042' : 'transparent',
+                  backgroundColor: focused ? colors.raised : 'transparent',
                 }}
               >
                 <Icon name={route.name} color={color} size={24} />

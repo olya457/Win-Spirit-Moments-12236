@@ -1,3 +1,4 @@
+import { colors } from './src/theme/colors';
 import React, { useState } from 'react';
 import { MotionProvider } from './src/hooks/useMotion';
 import { StatusBar } from 'react-native';
@@ -15,7 +16,7 @@ export default function App() {
   return (
     <MotionProvider>
       <SafeAreaProvider>
-        <StatusBar barStyle="light-content" backgroundColor="#0b0910" />
+        <StatusBar barStyle="light-content" backgroundColor={colors.bg} />
         <AppStateProvider>
           <Content />
         </AppStateProvider>

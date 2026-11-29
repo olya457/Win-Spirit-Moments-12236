@@ -1,3 +1,4 @@
+import { colors } from '../theme/colors';
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleProp, ViewStyle } from 'react-native';
 import { useReducedMotion } from '../hooks/useMotion';
@@ -72,7 +73,7 @@ export function ProgressBar({ value }: { value: number }) {
       style={{
         height: 4,
         borderRadius: 2,
-        backgroundColor: '#934df5',
+        backgroundColor: colors.accent,
         width: progress.interpolate({
           inputRange: [0, 1],
           outputRange: ['0%', '100%'],

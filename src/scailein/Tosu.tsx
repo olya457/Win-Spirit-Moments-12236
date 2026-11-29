@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Reveal } from '../components/Motion';
 import { windowLayout } from '../utils/layout';
 import {
-  Image,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -17,9 +16,9 @@ import LinearGradient from 'react-native-linear-gradient';
 import { WebView } from 'react-native-webview';
 import { Button, colors, s } from '../components/ui';
 import { useAppState } from '../state/AppState';
-const animation = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent;height:100%;overflow:hidden}body{display:flex;align-items:center;justify-content:center}.loader{position:relative;width:34px;height:34px;animation:spin 1s linear infinite}.loader i{position:absolute;left:14px;top:0;width:8px;height:8px;border-radius:50%;background:#f5cce9;transform-origin:4px 17px}.loader i:nth-child(2){transform:rotate(90deg);opacity:.8}.loader i:nth-child(3){transform:rotate(180deg);opacity:.5}.loader i:nth-child(4){transform:rotate(270deg);opacity:.2}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loader{animation:none}}</style></head><body><div class="loader"><i></i><i></i><i></i><i></i></div><script>setTimeout(function(){window.ReactNativeWebView.postMessage('finished')},4000)</script></body></html>`;
+const animation = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent;height:100%;overflow:hidden}body{display:flex;align-items:center;justify-content:center}.loader{position:relative;width:34px;height:34px;animation:spin 1s linear infinite}.loader i{position:absolute;left:14px;top:0;width:8px;height:8px;border-radius:50%;background:${colors.gold};transform-origin:4px 17px}.loader i:nth-child(2){transform:rotate(90deg);opacity:.8}.loader i:nth-child(3){transform:rotate(180deg);opacity:.5}.loader i:nth-child(4){transform:rotate(270deg);opacity:.2}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loader{animation:none}}</style></head><body><div class="loader"><i></i><i></i><i></i><i></i></div><script>setTimeout(function(){window.ReactNativeWebView.postMessage('finished')},4000)</script></body></html>`;
 export function SplashScreen({ onDone }: { onDone: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const finished = useRef(false);
@@ -37,46 +36,40 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
   );
   return (
     <ImageBackground
-      source={require('../iomhanna/failte-ionad.png')}
+      source={require('../iomhanna/eventful-moments-splash.png')}
       style={s.screen}
     >
-      <View
-        style={[StyleSheet.absoluteFill, { backgroundColor: '#08051144' }]}
+      <LinearGradient
+        colors={['#071f1810', '#071f1840', '#071f18f5']}
+        locations={[0, 0.4, 1]}
+        style={StyleSheet.absoluteFill}
       />
       <Reveal
         style={{
           flex: 1,
           alignItems: 'center',
-          justifyContent: 'center',
+          justifyContent: 'flex-end',
           paddingTop: insets.top,
           paddingBottom: insets.bottom + 70,
           paddingHorizontal: Math.max(insets.left, insets.right) + 16,
-          flexDirection: height < 480 ? 'row' : 'column',
           gap: 12,
         }}
       >
-        <Image
-          source={require('../iomhanna/logo-win-spirit.png')}
-          resizeMode="contain"
-          style={{
-            width: Math.min(width * (height < 480 ? 0.3 : 0.7), 290),
-            height: Math.min(height * 0.34, 300),
-          }}
-        />
         <View style={{ alignItems: 'center', flexShrink: 1 }}>
           <Text
             style={{
               fontSize: height < 480 ? 30 : 42,
-              color: colors.pink,
-              letterSpacing: -2,
+              color: colors.gold,
+              letterSpacing: -1,
+              fontWeight: '700',
+              textAlign: 'center',
             }}
           >
-            <Text style={{ fontWeight: '700', color: colors.purple }}>Win</Text>{' '}
-            Spirit
+            Eventful
           </Text>
           <Text
             style={{
-              color: 'white',
+              color: colors.text,
               letterSpacing: 8,
               fontSize: 13,
               marginTop: 14,
@@ -119,7 +112,7 @@ const slides = [
   {
     image: require('../iomhanna/tosu-ceol-beo.png'),
     title: 'Find Your Next Moment',
-    body: 'Explore events at Win Spirit, check today’s schedule, and find something to look forward to.',
+    body: 'Explore events at Eventful Moments, check today’s schedule, and find something to look forward to.',
   },
   {
     image: require('../iomhanna/tosu-lucht-eisteachta.png'),
@@ -154,7 +147,7 @@ export function OnboardingScreen() {
     <Reveal revision={index} style={s.screen}>
       <ImageBackground source={slide.image} style={s.screen}>
         <LinearGradient
-          colors={['#08050d10', '#0b091000', '#0b0910ef']}
+          colors={['#071f1810', '#071f1840', '#071f18fa']}
           locations={[0, 0.35, 1]}
           style={StyleSheet.absoluteFill}
         />
@@ -200,7 +193,7 @@ export function OnboardingScreen() {
               }}
             >
               <Text style={s.title}>{slide.title}</Text>
-              <Text style={[s.body, { color: '#e1d9e9' }]}>{slide.body}</Text>
+              <Text style={[s.body, { color: colors.text }]}>{slide.body}</Text>
             </View>
           </ScrollView>
           <View
@@ -224,7 +217,7 @@ export function OnboardingScreen() {
                     flex: 1,
                     borderRadius: 4,
                     backgroundColor:
-                      i === index ? colors.purple : colors.border,
+                      i === index ? colors.accent : colors.border,
                   }}
                 />
               ))}

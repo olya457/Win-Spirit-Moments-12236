@@ -28,7 +28,7 @@ export function FinderScreen() {
           <Text style={s.title}>Find Your Kind of Evening</Text>
           <Text style={s.body}>
             Answer six quick questions about your mood and preferences. Discover
-            one or two Win Spirit events that suit you.
+            one or two Eventful Moments events that suit you.
           </Text>
           <Button
             title="Find My Event"
@@ -63,7 +63,7 @@ export function QuizScreen() {
                   flex: 1,
                   height: 4,
                   borderRadius: 3,
-                  backgroundColor: i <= step ? colors.purple : colors.border,
+                  backgroundColor: i <= step ? colors.accent : colors.border,
                 }}
               />
             ))}
@@ -94,9 +94,9 @@ export function QuizScreen() {
                 {
                   minHeight: 58,
                   borderColor:
-                    answers[step] === i ? colors.pink : colors.border,
+                    answers[step] === i ? colors.gold : colors.border,
                   backgroundColor:
-                    answers[step] === i ? '#251a32' : colors.panel,
+                    answers[step] === i ? colors.raised : colors.panel,
                 },
               ]}
             >
@@ -107,9 +107,9 @@ export function QuizScreen() {
                   height: 20,
                   borderRadius: 10,
                   borderWidth: 1,
-                  borderColor: answers[step] === i ? colors.pink : colors.muted,
+                  borderColor: answers[step] === i ? colors.gold : colors.muted,
                   backgroundColor:
-                    answers[step] === i ? colors.pink : 'transparent',
+                    answers[step] === i ? colors.gold : 'transparent',
                 }}
               />
             </Pressable>

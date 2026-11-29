@@ -113,7 +113,7 @@ export function BookingScreen() {
               s.card,
               {
                 backgroundColor: selectedDate.startsWith(month)
-                  ? colors.purple
+                  ? colors.primary
                   : colors.panel,
               },
             ]}
@@ -154,7 +154,7 @@ export function BookingScreen() {
                   width: 68,
                   padding: 8,
                   alignItems: 'center',
-                  backgroundColor: active ? colors.purple : colors.panel,
+                  backgroundColor: active ? colors.primary : colors.panel,
                 },
               ]}
             >
